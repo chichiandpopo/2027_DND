@@ -83,9 +83,9 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);min-height:100vh;pad
 
 .filter-card{background:rgba(248,250,255,0.96);border-radius:10px;padding:10px 10px 6px;
   box-shadow:0 0 0 1px var(--gold-d),0 6px 16px rgba(0,0,0,0.3);}
-.fgroup{display:grid;grid-template-columns:50px 1fr;align-items:center;gap:6px;margin-bottom:6px;}
+.fgroup{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:8px;margin-bottom:6px;}
 .fgroup.all{display:flex;justify-content:center;margin-bottom:8px;}
-.fgl{font-size:10.5px;word-break:keep-all;line-height:1.25;font-weight:700;color:var(--wine);text-align:right;letter-spacing:-0.3px;}
+.fgl{font-size:10.5px;word-break:keep-all;white-space:nowrap;line-height:1.25;font-weight:700;color:var(--wine);text-align:center;letter-spacing:-0.3px;}
 .frow{display:flex;gap:4px;flex-wrap:wrap;}
 .fb2{padding:4px 10px;border-radius:16px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;
   background:var(--bg);color:var(--fg);border:1.5px solid var(--line);transition:all 0.12s;}
@@ -188,7 +188,7 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);min-height:100vh;pad
   .plate{max-width:400px;}
   .keyhole{width:140px;}
   .fb2{font-size:12px;padding:5px 13px;}
-  .fgroup{grid-template-columns:66px 1fr;}
+  .fgroup{grid-template-columns:78px 1fr;}
   .fgl{font-size:12px;}
   .row{grid-template-columns:64px repeat(6,minmax(0,1fr)) 26px;gap:3px;padding:7px 8px 6px;}
   .row.header-row .cell{font-size:11px;word-break:keep-all;}
@@ -458,14 +458,14 @@ document.getElementById('ticketRow').innerHTML=TICKET_LINKS.map(t=>`<a class="ti
 /* ---------- render: filters ---------- */
 document.getElementById('filters').innerHTML=
   `<div class="fgroup all"><button class="fb2 btn-all active" onclick="resetFilter()">전체 보기</button></div>`+
-  ROLES.map(r=>`<div class="fgroup"><div class="fgl">${r.label.replace(/·/g,'·<br>')}</div><div class="frow">${
+  ROLES.map(r=>`<div class="fgroup"><div class="fgl">${r.label.length>5?r.label.replace(/·/g,'·<br>'):r.label}</div><div class="frow">${
     r.actors.map(a=>{const st=ACTOR_STYLE[ak(r.key,a)];
       return `<button class="fb2" data-role="${r.key}" data-actor="${a}" style="--bg:${st.bg};--fg:${st.fg};--act:${st.act};--line:${st.line}" onclick="toggleFilter('${r.key}','${a}')">${a}${JOIN_NOTE[ak(r.key,a)]?`<span class="join-note">${JOIN_NOTE[ak(r.key,a)]}</span>`:''}</button>`;}).join('')
   }</div></div>`).join('');
 
 /* ---------- render: table ---------- */
 (function(){
-  let html=`<div class="row header-row"><div class="cell info">일정</div>${ROLES.map(r=>`<div class="cell">${r.label.replace(/·/g,'·<br>')}</div>`).join('')}<div class="cell"></div></div>`;
+  let html=`<div class="row header-row"><div class="cell info">일정</div>${ROLES.map(r=>`<div class="cell">${r.label.length>5?r.label.replace(/·/g,'·<br>'):r.label}</div>`).join('')}<div class="cell"></div></div>`;
   let prev=null;
   SHOW_LIST.forEach(s=>{
     const cur=new Date(s.y,s.m-1,s.d);
