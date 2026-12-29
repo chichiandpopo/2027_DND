@@ -325,6 +325,22 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);min-height:100vh;pad
 .dh-win{position:absolute;top:-6px;width:46px;height:auto;z-index:4;opacity:.85;pointer-events:none}.dh-win.l{left:-8px}.dh-win.r{right:-8px}
 .cap-logo{display:block;width:78%;max-width:340px;margin:2px auto 2px;}
 #captureArea .cap-title{font-size:15px!important;letter-spacing:4px;}
+
+/* pair (key card) */
+.cgl{display:flex;align-items:center;justify-content:center;gap:10px;margin:26px 0 10px;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:20px;letter-spacing:1px;color:#eef3ff;text-shadow:0 0 12px rgba(140,175,240,.5);}
+.cgl::before,.cgl::after{content:'';flex:1;max-width:90px;height:1px;background:linear-gradient(90deg,transparent,rgba(200,215,245,.75));}
+.cgl::after{background:linear-gradient(90deg,rgba(200,215,245,.75),transparent);}
+.sp-list{max-width:440px;margin:0 auto;display:grid;gap:7px;}
+.sp-cell{position:relative;display:flex;align-items:stretch;overflow:hidden;border:1px solid rgba(200,215,245,.45);border-radius:8px;
+  background:linear-gradient(135deg,rgba(40,62,124,.85),rgba(16,26,64,.92));box-shadow:0 4px 12px rgba(0,0,0,.35);}
+.sp-body{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 8px;}
+.sp-p{text-align:center;flex:1 1 0;min-width:0;}
+.sp-p small{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:10px;letter-spacing:1.5px;color:#a9bde6;margin-bottom:1px;white-space:nowrap;}
+.sp-p span{font-family:'Gowun Batang',serif;font-weight:700;font-size:14px;color:#f5f8ff;white-space:nowrap;}
+.sp-x{flex-shrink:0;color:#dfe8fa;font-size:11px;opacity:.85;margin-top:10px;}
+.sp-stub{position:relative;flex:0 0 58px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:1.5px dashed rgba(200,215,245,.55);background:rgba(223,232,250,.1);}
+.sp-num{font-family:'Gowun Batang',serif;font-weight:700;font-size:21px;line-height:1;color:#f5f8ff;}
+.sp-tot{margin-top:1px;font-size:9px;font-weight:700;color:#a9bde6;}
 </style>
 <style id="photoCss">
 </style>
@@ -376,6 +392,8 @@ P.createPattern=function(img,rep){if(img&&('width' in img)&&(!img.width||!img.he
       <div class="cap-sub"><b>2027.03.09 – 2027.06.13</b>NOL 서경스퀘어 스콘 1관</div>
     </div>
     <div id="countingSection" class="cast-wrap"></div>
+    <div class="cgl" id="pairHead" style="display:none">Pair</div>
+    <div class="sp-list" id="pairList" style="display:none"></div>
     <div class="seat-map-section">
       <div id="seatMapInner"></div>
       <div class="seat-legend" id="seatLegend"></div>
@@ -592,6 +610,23 @@ function updateCounting(){
   }));
   document.getElementById('cnt-total').textContent=total;
   document.getElementById('tot-total').textContent='/'+totTotal;
+  renderPairs(effMatch);
+}
+/* ---------- pair (제스 × 카이만) ---------- */
+const PAIR_ROLES=['jess','caiman'];
+function renderPairs(match){
+  const c={},t={};
+  SHOW_LIST.forEach(s=>{const i=SHOW_INFO[s.sid];if(!match(i))return;
+    const k=PAIR_ROLES.map(r=>i[r]).join('|');t[k]=(t[k]||0)+1;
+    if((showSeats[s.sid]||[]).length)c[k]=(c[k]||0)+1;});
+  const R=PAIR_ROLES.map(k=>ROLES.find(r=>r.key===k));
+  const ok=k=>k.split('|').map((x,j)=>String(R[j].actors.indexOf(x)).padStart(2,'0')).join('');
+  const keys=Object.keys(c).sort((a,b)=>(c[b]-c[a])||(ok(a)<ok(b)?-1:1));
+  const list=document.getElementById('pairList'),head=document.getElementById('pairHead');if(!list)return;
+  list.innerHTML=keys.map(k=>{const p=k.split('|');
+    return '<div class="sp-cell"><div class="sp-body">'+p.map((a,j)=>(j?'<i class="sp-x">✦</i>':'')+'<div class="sp-p"><small>'+(j?'Caiman':'Jess Blake')+'</small><span>'+a+'</span></div>').join('')+
+      '</div><div class="sp-stub"><div class="sp-num">'+c[k]+'</div><div class="sp-tot">/'+t[k]+'</div></div></div>';}).join('');
+  list.style.display=keys.length?'':'none';head.style.display=keys.length?'':'none';
 }
 
 /* ================= SEAT MAP (NOL 서경스퀘어 스콘 1관) ================= */
