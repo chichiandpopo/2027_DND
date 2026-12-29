@@ -326,6 +326,15 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);min-height:100vh;pad
 .cap-logo{display:block;width:78%;max-width:340px;margin:2px auto 2px;}
 #captureArea .cap-title{font-size:15px!important;letter-spacing:4px;}
 
+/* night mat frame */
+.ac-frame{padding:7px;background:linear-gradient(145deg,#1b2a5e,#0c1434);border:1px solid rgba(223,232,250,.7);box-shadow:inset 0 0 0 1px rgba(223,232,250,.25),0 0 22px rgba(120,160,250,.28),0 8px 16px rgba(0,0,0,.5);}
+.ac-frame::after{inset:3px;border:1px solid rgba(223,232,250,.35);}
+.ac-frame .ac-photo{box-shadow:0 0 0 1px rgba(223,232,250,.8);}
+.ac-frame .cn{width:6px;height:6px;background:#eef3ff;border:none;box-shadow:0 0 6px rgba(190,210,255,.9);}
+.ac-frame .cn.b,.ac-frame .cn.c{display:none;}
+.ac-frame .cn.a{left:50%;top:-4px;margin-left:-3px;}.ac-frame .cn.d{left:50%;right:auto;bottom:-4px;margin-left:-3px;}
+.ac-frame .ac-name{left:7px;right:7px;bottom:7px;}
+
 /* pair (key card) */
 .cgl{display:flex;align-items:center;justify-content:center;gap:10px;margin:26px 0 10px;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:20px;letter-spacing:1px;color:#eef3ff;text-shadow:0 0 12px rgba(140,175,240,.5);}
 .cgl::before,.cgl::after{content:'';flex:1;max-width:90px;height:1px;background:linear-gradient(90deg,transparent,rgba(200,215,245,.75));}
